@@ -47,9 +47,11 @@ jobs:
           cd ../..
           ls -lh partes/apk partes/pc
           cat partes/apk/FiveNightsAtLucas-v1.0.0.12-dividido.z* > apk-completo.zip
-          unzip -o apk-completo.zip -d apk-out
+          unzip -o apk-completo.zip -d apk-out || true
+          test -f apk-out/FiveNightsAtLucas-v1.0.0.12.apk
           cat partes/pc/FiveNightsAtLucas-PC-v1.0.0.12.z* > pc-completo.zip
-          unzip -o pc-completo.zip -d pc-out
+          unzip -o pc-completo.zip -d pc-out || true
+          test -d pc-out/FiveNightsAtLucas-win32-x64
           ls -lh apk-out
           cd pc-out && zip -r ../FiveNightsAtLucas-PC-v1.0.0.12.zip FiveNightsAtLucas-win32-x64 && cd ..
           gh release upload "$TAG" apk-out/FiveNightsAtLucas-v1.0.0.12.apk FiveNightsAtLucas-PC-v1.0.0.12.zip --repo "$GITHUB_REPOSITORY" --clobber
