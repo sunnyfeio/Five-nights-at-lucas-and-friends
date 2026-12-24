@@ -51,9 +51,8 @@ jobs:
           cat partes/apk/FiveNightsAtLucas-v1.0.0.14-dividido.z* > apk-completo.zip
           unzip -q -o apk-completo.zip -d apk-out || true
           test -f apk-out/FiveNightsAtLucas-v1.0.0.14.apk
-          cat partes/pc/FiveNightsAtLucas-PC-v1.0.0.14.z* > pc-completo.zip
           sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
-          7z x pc-completo.zip -opc-out -y
+          7z x partes/pc/FiveNightsAtLucas-PC-v1.0.0.14.zip -opc-out -y
           test -d pc-out/FiveNightsAtLucas-win32-x64
           find pc-out -maxdepth 2 | head -50
           du -sh pc-out
