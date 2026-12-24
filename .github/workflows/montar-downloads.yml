@@ -46,8 +46,10 @@ jobs:
           https://muse.ai/files/1453307451202343/1800298904402559/kw9aj0uokow2032sfl1qc8x0/FiveNightsAtLucas-PC-v1.0.0.12.zip ; do curl -fLO "$u"; done
           cd ../..
           ls -lh partes/apk partes/pc
-          unzip -o partes/apk/FiveNightsAtLucas-v1.0.0.12-dividido.zip -d apk-out
-          unzip -o partes/pc/FiveNightsAtLucas-PC-v1.0.0.12.zip -d pc-out
+          cat partes/apk/FiveNightsAtLucas-v1.0.0.12-dividido.z* > apk-completo.zip
+          unzip -o apk-completo.zip -d apk-out
+          cat partes/pc/FiveNightsAtLucas-PC-v1.0.0.12.z* > pc-completo.zip
+          unzip -o pc-completo.zip -d pc-out
           ls -lh apk-out
           cd pc-out && zip -r ../FiveNightsAtLucas-PC-v1.0.0.12.zip FiveNightsAtLucas-win32-x64 && cd ..
           gh release upload "$TAG" apk-out/FiveNightsAtLucas-v1.0.0.12.apk FiveNightsAtLucas-PC-v1.0.0.12.zip --repo "$GITHUB_REPOSITORY" --clobber
