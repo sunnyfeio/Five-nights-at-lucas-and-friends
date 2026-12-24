@@ -5,7 +5,7 @@ on:
       tag:
         description: Tag da release
         required: true
-        default: v1.0.0.12
+        default: v1.0.0.13
 permissions:
   contents: write
 jobs:
@@ -21,35 +21,35 @@ jobs:
           mkdir -p partes/apk partes/pc
           cd partes/apk
           for u in \
-          https://muse.ai/files/1453307451202343/1424760786189077/tptlebzkyinarbru25ddn3tj/FiveNightsAtLucas-v1.0.0.12-dividido.z01 \
-          https://muse.ai/files/1453307451202343/2299225113992350/4gfgmrilcx2no8xjfzhssmt6/FiveNightsAtLucas-v1.0.0.12-dividido.z02 \
-          https://muse.ai/files/1453307451202343/1891140908745163/o37wxsv94xvi0ywi92m4cwmi/FiveNightsAtLucas-v1.0.0.12-dividido.z03 \
-          https://muse.ai/files/1453307451202343/1485580749765586/1ilkwdr0ca03lfa9r5xpgeik/FiveNightsAtLucas-v1.0.0.12-dividido.z04 \
-          https://muse.ai/files/1453307451202343/2371343430352553/pjqbtx1m8scs2fk6t581k08p/FiveNightsAtLucas-v1.0.0.12-dividido.z05 \
-          https://muse.ai/files/1453307451202343/1217588737503985/zv78c9kjl2nva22lvxhy5b01/FiveNightsAtLucas-v1.0.0.12-dividido.z06 \
-          https://muse.ai/files/1453307451202343/1168345149409781/xn8a7sn6w07z4q02g0p49vdg/FiveNightsAtLucas-v1.0.0.12-dividido.z07 \
-          https://muse.ai/files/1453307451202343/1872346190476590/9gunu37d31isvpsuh0r16eh5/FiveNightsAtLucas-v1.0.0.12-dividido.z08 \
-          https://muse.ai/files/1453307451202343/41077017888610695/nx9cvm42egak1ta4yisve9sx/FiveNightsAtLucas-v1.0.0.12-dividido.z09 \
-          https://muse.ai/files/1453307451202343/1709660927221131/93j7k3ewu89kk2hqdxkx9vo1/FiveNightsAtLucas-v1.0.0.12-dividido.zip ; do curl -fLO "$u"; done
+          https://muse.ai/files/1453307451202343/1572211381625188/2eo6oeln0m8e214ys80e4gq0/FiveNightsAtLucas-v1.0.0.13-dividido.z01 \
+          https://muse.ai/files/1453307451202343/1853338569050228/2ujq6w502sjx6nbfcnw87bmy/FiveNightsAtLucas-v1.0.0.13-dividido.z02 \
+          https://muse.ai/files/1453307451202343/1480675146974519/co22i3cdnpevoyrfpk5w0jwj/FiveNightsAtLucas-v1.0.0.13-dividido.z03 \
+          https://muse.ai/files/1453307451202343/1193986319831792/kjn7dahqvkufmn17xhbpaa1r/FiveNightsAtLucas-v1.0.0.13-dividido.z04 \
+          https://muse.ai/files/1453307451202343/1845154223449875/rjobijx4k0tebfxmfgnj3pmq/FiveNightsAtLucas-v1.0.0.13-dividido.z05 \
+          https://muse.ai/files/1453307451202343/1718993986621227/1ulevffzaam6v6tyxxf6ul7v/FiveNightsAtLucas-v1.0.0.13-dividido.z06 \
+          https://muse.ai/files/1453307451202343/1224686006858685/trvt54qtsqbb9s5f0ej95zn3/FiveNightsAtLucas-v1.0.0.13-dividido.z07 \
+          https://muse.ai/files/1453307451202343/996899656577163/m09rqujf9ls8x7p3jyhqq7xp/FiveNightsAtLucas-v1.0.0.13-dividido.z08 \
+          https://muse.ai/files/1453307451202343/4689506554703435/j1xhls6z8k28znvcrdxym2ll/FiveNightsAtLucas-v1.0.0.13-dividido.z09 \
+          https://muse.ai/files/1453307451202343/1488015009417543/z7n4y3w9josveegh5obb584v/FiveNightsAtLucas-v1.0.0.13-dividido.zip ; do curl -fLO "$u"; done
           cd ../pc
           for u in \
-          https://muse.ai/files/1453307451202343/1651234426196904/kzqv8mcuw98tstszolo5xjhs/FiveNightsAtLucas-PC-v1.0.0.12.z01 \
-          https://muse.ai/files/1453307451202343/1210963485209525/v6237zjzazhpb1huf0aj2ljc/FiveNightsAtLucas-PC-v1.0.0.12.z02 \
-          https://muse.ai/files/1453307451202343/1925239838920467/xkcspqrvz18wxg4axsb2fv92/FiveNightsAtLucas-PC-v1.0.0.12.z03 \
-          https://muse.ai/files/1453307451202343/1059225413895097/rt65ifx6is9g4xe6091eo0wu/FiveNightsAtLucas-PC-v1.0.0.12.z04 \
-          https://muse.ai/files/1453307451202343/1567639882080743/w7evfo0gmcjkmw31hqlsjmen/FiveNightsAtLucas-PC-v1.0.0.12.z05 \
-          https://muse.ai/files/1453307451202343/2314366965871530/oq3x06ewhprpbhni873t3cwz/FiveNightsAtLucas-PC-v1.0.0.12.z06 \
-          https://muse.ai/files/1453307451202343/1951161935664839/0194k2p2npufcks517gtmca5/FiveNightsAtLucas-PC-v1.0.0.12.z07 \
-          https://muse.ai/files/1453307451202343/1076054578855464/fbfb9gdmembsh73xlmo06szx/FiveNightsAtLucas-PC-v1.0.0.12.z08 \
-          https://muse.ai/files/1453307451202343/1747831130302033/i88u2mowb75v2ztnj56e015b/FiveNightsAtLucas-PC-v1.0.0.12.z09 \
-          https://muse.ai/files/1453307451202343/1129295923468884/2ex8tvlytlfgmbcfnazziyhk/FiveNightsAtLucas-PC-v1.0.0.12.z10 \
-          https://muse.ai/files/1453307451202343/1800298904402559/kw9aj0uokow2032sfl1qc8x0/FiveNightsAtLucas-PC-v1.0.0.12.zip ; do curl -fLO "$u"; done
+          https://muse.ai/files/1453307451202343/1525367296197116/ahdvjafzyu9n0ldcgpv0wf7y/FiveNightsAtLucas-PC-v1.0.0.13.z01 \
+          https://muse.ai/files/1453307451202343/1481943444052701/lgpozxv0ghmkgbb86j7makk4/FiveNightsAtLucas-PC-v1.0.0.13.z02 \
+          https://muse.ai/files/1453307451202343/1466944348933242/hnj0x83clob6x1pb0dky3eyh/FiveNightsAtLucas-PC-v1.0.0.13.z03 \
+          https://muse.ai/files/1453307451202343/2363793881074392/npcdm7bo6wb4goq7e16snith/FiveNightsAtLucas-PC-v1.0.0.13.z04 \
+          https://muse.ai/files/1453307451202343/1684486563344570/h8ndp9mdjnh3xb18b6ikcf89/FiveNightsAtLucas-PC-v1.0.0.13.z05 \
+          https://muse.ai/files/1453307451202343/1178407614931879/pq81x6je062kmos9x6uf0l7m/FiveNightsAtLucas-PC-v1.0.0.13.z06 \
+          https://muse.ai/files/1453307451202343/1544254617623976/oaqao87gxp759mhojgg7tz7b/FiveNightsAtLucas-PC-v1.0.0.13.z07 \
+          https://muse.ai/files/1453307451202343/1202346182132254/ntvwv40vi0o0uc0mnntku4m6/FiveNightsAtLucas-PC-v1.0.0.13.z08 \
+          https://muse.ai/files/1453307451202343/1560107170510308/812yvm02ybqt5jnrjh7xyjn2/FiveNightsAtLucas-PC-v1.0.0.13.z09 \
+          https://muse.ai/files/1453307451202343/1059950879698520/71lbv1v6mvct6z3voitombgi/FiveNightsAtLucas-PC-v1.0.0.13.z10 \
+          https://muse.ai/files/1453307451202343/1702537581475333/ze0ylz0jzbd08ztojvwjviv9/FiveNightsAtLucas-PC-v1.0.0.13.zip ; do curl -fLO "$u"; done
           cd ../..
           ls -lh partes/apk partes/pc
-          cat partes/apk/FiveNightsAtLucas-v1.0.0.12-dividido.z* > apk-completo.zip
+          cat partes/apk/FiveNightsAtLucas-v1.0.0.13-dividido.z* > apk-completo.zip
           unzip -o apk-completo.zip -d apk-out || true
-          test -f apk-out/FiveNightsAtLucas-v1.0.0.12.apk
-          cat partes/pc/FiveNightsAtLucas-PC-v1.0.0.12.z* > pc-completo.zip
+          test -f apk-out/FiveNightsAtLucas-v1.0.0.13.apk
+          cat partes/pc/FiveNightsAtLucas-PC-v1.0.0.13.z* > pc-completo.zip
           yes | zip -FF pc-completo.zip --out pc-corrigido.zip || true
           unzip -o pc-corrigido.zip -d pc-out || true
           test -d pc-out/FiveNightsAtLucas-win32-x64
@@ -57,8 +57,8 @@ jobs:
           du -sh pc-out
           test "$(du -sm pc-out | cut -f1)" -ge 500
           ls -lh apk-out
-          cd pc-out && zip -r ../FiveNightsAtLucas-PC-v1.0.0.12.zip FiveNightsAtLucas-win32-x64 && cd ..
-          gh release upload "$TAG" apk-out/FiveNightsAtLucas-v1.0.0.12.apk FiveNightsAtLucas-PC-v1.0.0.12.zip --repo "$GITHUB_REPOSITORY" --clobber
+          cd pc-out && zip -r ../FiveNightsAtLucas-PC-v1.0.0.13.zip FiveNightsAtLucas-win32-x64 && cd ..
+          gh release upload "$TAG" apk-out/FiveNightsAtLucas-v1.0.0.13.apk FiveNightsAtLucas-PC-v1.0.0.13.zip --repo "$GITHUB_REPOSITORY" --clobber
           gh release delete-asset "$TAG" apk-parte-000 --repo "$GITHUB_REPOSITORY" --yes || true
           gh release delete-asset "$TAG" apk-parte-001 --repo "$GITHUB_REPOSITORY" --yes || true
           gh release delete-asset "$TAG" apk-000 --repo "$GITHUB_REPOSITORY" --yes || true
