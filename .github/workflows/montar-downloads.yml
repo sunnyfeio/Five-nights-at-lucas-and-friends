@@ -50,7 +50,7 @@ jobs:
           unzip -o apk-completo.zip -d apk-out || true
           test -f apk-out/FiveNightsAtLucas-v1.0.0.12.apk
           cat partes/pc/FiveNightsAtLucas-PC-v1.0.0.12.z* > pc-completo.zip
-          zip -FF pc-completo.zip --out pc-corrigido.zip || true
+          yes | zip -FF pc-completo.zip --out pc-corrigido.zip || true
           unzip -o pc-corrigido.zip -d pc-out || true
           test -d pc-out/FiveNightsAtLucas-win32-x64
           find pc-out -maxdepth 2 | head -50
