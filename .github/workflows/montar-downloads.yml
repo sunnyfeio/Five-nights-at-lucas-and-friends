@@ -1,0 +1,57 @@
+name: Montar downloads da release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag da release
+        required: true
+        default: v1.0.0.12
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar partes, montar APK e PC, subir inteiros
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -e
+          mkdir -p partes/apk partes/pc
+          cd partes/apk
+          for u in \
+          https://muse.ai/files/1453307451202343/1424760786189077/tptlebzkyinarbru25ddn3tj/FiveNightsAtLucas-v1.0.0.12-dividido.z01 \
+          https://muse.ai/files/1453307451202343/2299225113992350/4gfgmrilcx2no8xjfzhssmt6/FiveNightsAtLucas-v1.0.0.12-dividido.z02 \
+          https://muse.ai/files/1453307451202343/1891140908745163/o37wxsv94xvi0ywi92m4cwmi/FiveNightsAtLucas-v1.0.0.12-dividido.z03 \
+          https://muse.ai/files/1453307451202343/1485580749765586/1ilkwdr0ca03lfa9r5xpgeik/FiveNightsAtLucas-v1.0.0.12-dividido.z04 \
+          https://muse.ai/files/1453307451202343/2371343430352553/pjqbtx1m8scs2fk6t581k08p/FiveNightsAtLucas-v1.0.0.12-dividido.z05 \
+          https://muse.ai/files/1453307451202343/1217588737503985/zv78c9kjl2nva22lvxhy5b01/FiveNightsAtLucas-v1.0.0.12-dividido.z06 \
+          https://muse.ai/files/1453307451202343/1168345149409781/xn8a7sn6w07z4q02g0p49vdg/FiveNightsAtLucas-v1.0.0.12-dividido.z07 \
+          https://muse.ai/files/1453307451202343/1872346190476590/9gunu37d31isvpsuh0r16eh5/FiveNightsAtLucas-v1.0.0.12-dividido.z08 \
+          https://muse.ai/files/1453307451202343/41077017888610695/nx9cvm42egak1ta4yisve9sx/FiveNightsAtLucas-v1.0.0.12-dividido.z09 \
+          https://muse.ai/files/1453307451202343/1709660927221131/93j7k3ewu89kk2hqdxkx9vo1/FiveNightsAtLucas-v1.0.0.12-dividido.zip ; do curl -fLO "$u"; done
+          cd ../pc
+          for u in \
+          https://muse.ai/files/1453307451202343/1651234426196904/kzqv8mcuw98tstszolo5xjhs/FiveNightsAtLucas-PC-v1.0.0.12.z01 \
+          https://muse.ai/files/1453307451202343/1210963485209525/v6237zjzazhpb1huf0aj2ljc/FiveNightsAtLucas-PC-v1.0.0.12.z02 \
+          https://muse.ai/files/1453307451202343/1925239838920467/xkcspqrvz18wxg4axsb2fv92/FiveNightsAtLucas-PC-v1.0.0.12.z03 \
+          https://muse.ai/files/1453307451202343/1059225413895097/rt65ifx6is9g4xe6091eo0wu/FiveNightsAtLucas-PC-v1.0.0.12.z04 \
+          https://muse.ai/files/1453307451202343/1567639882080743/w7evfo0gmcjkmw31hqlsjmen/FiveNightsAtLucas-PC-v1.0.0.12.z05 \
+          https://muse.ai/files/1453307451202343/2314366965871530/oq3x06ewhprpbhni873t3cwz/FiveNightsAtLucas-PC-v1.0.0.12.z06 \
+          https://muse.ai/files/1453307451202343/1951161935664839/0194k2p2npufcks517gtmca5/FiveNightsAtLucas-PC-v1.0.0.12.z07 \
+          https://muse.ai/files/1453307451202343/1076054578855464/fbfb9gdmembsh73xlmo06szx/FiveNightsAtLucas-PC-v1.0.0.12.z08 \
+          https://muse.ai/files/1453307451202343/1747831130302033/i88u2mowb75v2ztnj56e015b/FiveNightsAtLucas-PC-v1.0.0.12.z09 \
+          https://muse.ai/files/1453307451202343/1129295923468884/2ex8tvlytlfgmbcfnazziyhk/FiveNightsAtLucas-PC-v1.0.0.12.z10 \
+          https://muse.ai/files/1453307451202343/1800298904402559/kw9aj0uokow2032sfl1qc8x0/FiveNightsAtLucas-PC-v1.0.0.12.zip ; do curl -fLO "$u"; done
+          cd ../..
+          ls -lh partes/apk partes/pc
+          unzip -o partes/apk/FiveNightsAtLucas-v1.0.0.12-dividido.zip -d apk-out
+          unzip -o partes/pc/FiveNightsAtLucas-PC-v1.0.0.12.zip -d pc-out
+          ls -lh apk-out
+          cd pc-out && zip -r ../FiveNightsAtLucas-PC-v1.0.0.12.zip FiveNightsAtLucas-win32-x64 && cd ..
+          gh release upload "$TAG" apk-out/FiveNightsAtLucas-v1.0.0.12.apk FiveNightsAtLucas-PC-v1.0.0.12.zip --repo "$GITHUB_REPOSITORY" --clobber
+          gh release delete-asset "$TAG" apk-parte-000 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release delete-asset "$TAG" apk-parte-001 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release delete-asset "$TAG" apk-000 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release delete-asset "$TAG" teste-25mb.bin --repo "$GITHUB_REPOSITORY" --yes || true
